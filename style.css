@@ -763,7 +763,7 @@ nav ul li a:hover {
 
 .client-card {
     position: relative;
-    height: 430px;
+    height: 450px;
     border-radius: 20px;
     overflow: hidden;
     border: 1px solid #333;
@@ -1020,7 +1020,6 @@ nav ul li a:hover {
 
 
 /* Barbers Section */
-/* --- تنسيق سكشن الحلاقين --- */
 .barbers {
     padding: 80px 5%;
     background-color: var(--dark);
@@ -1034,6 +1033,7 @@ nav ul li a:hover {
     margin: 0 auto;
 }
 
+/* ================= CARD ================= */
 .barber-card {
     background: #1e1e1e;
     border-radius: 20px;
@@ -1043,36 +1043,35 @@ nav ul li a:hover {
 }
 
 .barber-card:hover {
-    transform: translateY(-15px);
+    transform: translateY(-12px);
     box-shadow: 0 10px 30px rgba(212, 175, 55, 0.2);
     border-color: var(--gold);
 }
 
-/* حاوية الصورة */
+/* ================= IMAGE ================= */
 .barber-img-container {
     position: relative;
-    height: 350px;
+    width: 100%;
+    aspect-ratio: 3 / 4;   /* أهم تعديل */
     overflow: hidden;
 }
 
 .barber-img-container img {
     width: 100%;
     height: 100%;
-    object-fit: cover;
+    object-fit: cover;    /* الصورة تملأ بدون تشويه */
+    object-position: center;
     transition: transform 0.6s ease;
 }
 
-.barber-card:hover .barber-img-container img {
-    transform: scale(1.15);
+.barber-card:hover img {
+    transform: scale(1.1);
 }
 
-/* الغطاء الشفاف الذي يظهر عند الـ Hover */
+/* ================= OVERLAY ================= */
 .barber-overlay {
     position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
+    inset: 0;
     background: rgba(0, 0, 0, 0.6);
     display: flex;
     align-items: center;
@@ -1088,36 +1087,97 @@ nav ul li a:hover {
 .book-now-mini {
     background: var(--gold);
     color: var(--dark);
-    padding: 12px 25px;
+    padding: 10px 22px;
     text-decoration: none;
     font-weight: bold;
     border-radius: 30px;
     transform: translateY(20px);
-    transition: 0.4s;
+    transition: 0.4s ease;
 }
 
 .barber-card:hover .book-now-mini {
     transform: translateY(0);
 }
 
-/* معلومات الحلاق أسفل الصورة */
+/* ================= INFO ================= */
 .barber-info {
-    padding: 20px;
+    padding: 18px;
     text-align: center;
 }
 
 .barber-info h3 {
     color: var(--gold);
-    font-size: 1.5rem;
-    margin-bottom: 5px;
+    font-size: 1.4rem;
+    margin-bottom: 6px;
 }
 
 .specialty {
-    display: block;
     color: #bbb;
-    font-size: 0.9rem;
-    margin-bottom: 10px;
+    font-size: 0.95rem;
 }
+
+/* ================= RESPONSIVE ================= */
+
+/* تابلت */
+@media (max-width: 768px) {
+    .barbers {
+        padding: 60px 4%;
+    }
+
+    .barber-info h3 {
+        font-size: 1.3rem;
+    }
+
+    .specialty {
+        font-size: 0.9rem;
+    }
+}
+
+/* موبايل */
+@media (max-width: 480px) {
+    .barbers-grid {
+        gap: 20px;
+    }
+
+    .barber-info {
+        padding: 15px;
+    }
+
+    .barber-info h3 {
+        font-size: 1.2rem;
+    }
+
+    .book-now-mini {
+        padding: 8px 18px;
+        font-size: 0.85rem;
+    }
+}
+
+/* شاشات صغيرة جدًا (300px وأقل) */
+@media (max-width: 320px) {
+    .barbers {
+        padding: 40px 3%;
+    }
+
+    .barbers-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .barber-info h3 {
+        font-size: 1.05rem;
+    }
+
+    .specialty {
+        font-size: 0.8rem;
+    }
+
+    .book-now-mini {
+        padding: 6px 14px;
+        font-size: 0.75rem;
+    }
+}
+
 
 .rating {
     color: #f1c40f; /* لون النجوم الذهبي */
