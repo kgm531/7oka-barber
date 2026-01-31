@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
   <title>Document</title>
 </head>
@@ -73,6 +74,57 @@
 
 </section>
 
+<!--icons-->
+<section class="quick-links">
+  <div class="quick-links-container">
+
+    <a href="#services" class="quick-item">
+      <div class="icon-circle">
+        <i class="fas fa-cut"></i>
+      </div>
+      <span>Services</span>
+    </a>
+
+    <a href="#locations" class="quick-item">
+      <div class="icon-circle">
+        <i class="fas fa-map-marker-alt"></i>
+      </div>
+      <span>Locations</span>
+    </a>
+
+    <a href="#clients" class="quick-item">
+      <div class="icon-circle">
+        <i class="fas fa-images"></i>
+      </div>
+      <span>Gallery</span>
+    </a>
+
+    <a href="#reels" class="quick-item">
+      <div class="icon-circle">
+        <i class="fas fa-video"></i>
+      </div>
+      <span>Reels</span>
+    </a>
+
+    <a href="#barbers" class="quick-item">
+      <div class="icon-circle">
+        <i class="fas fa-users"></i>
+      </div>
+      <span>Our Team</span>
+    </a>
+
+    <a href="booking.html" class="quick-item signup">
+  <div class="icon-circle">
+    <i class="fas fa-calendar-check"></i>
+  </div>
+  <span>Booking </span>
+</a>
+
+
+  </div>
+</section>
+
+
     <section id="features" class="features">
         <h2 class="section-title" data-aos="fade-up">لماذا نحن؟</h2>
         <div class="features-grid">
@@ -94,6 +146,19 @@
         </div>
     </section>
 
+    <!--time-->
+    <section class="work-hours">
+  <div class="hours-card">
+    <h2>أوقات العمل</h2>
+
+    <ul>
+      <li><span>السبت - الخميس</span><strong>12:00 ظ – 11:00 م</strong></li>
+      <li><span>الجمعة</span><strong>2:00 م – 11:00 م</strong></li>
+    </ul>
+
+    <p class="note">⏰ أوقات الذروة: 6م – 9م</p>
+  </div>
+</section>
 
     <!-- ===== Clients Section ===== -->
 <section id="clients" class="clients">
@@ -250,18 +315,73 @@
     </div>
 </section>
 
+<!--reviews-->
+<section class="reviews-section">
+  <h2 class="section-title">آراء عملائنا</h2>
 
-    <footer>
-        <div class="footer-content">
-            <div class="social-links">
-                <a href="#"><i class="fab fa-facebook"></i></a>
-                <a href="#"><i class="fab fa-instagram"></i></a>
-                <a href="#"><i class="fab fa-whatsapp"></i></a>
-            </div>
-            <p>جميع الحقوق محفوظة © 7OKA 2024</p>
-            <p>تم انشاء هذا الموقع بواسطة ❤️KGM Team❤️</p>
-        </div>
-    </footer>
+  <div class="reviews-slider" id="reviewsSlider">
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <p>أفضل صالون حلاقة دخلته في حياتي 🔥</p>
+      <span>— أحمد سامي</span>
+    </div>
+
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <p>نظافة + احتراف + ستايل عالمي</p>
+      <span>— محمد عادل</span>
+    </div>
+
+    <div class="review-card">
+      <div class="stars">★★★★☆</div>
+      <p>باسم فنان في الذقن 👌</p>
+      <span>— كريم</span>
+    </div>
+  </div>
+</section>
+
+
+<!-- Scroll Buttons -->
+<button id="scrollUp" class="scroll-btn up">
+  <i class="fas fa-chevron-up"></i>
+</button>
+
+<button id="scrollDown" class="scroll-btn down">
+  <i class="fas fa-chevron-down"></i>
+</button>
+
+<!--whatsapp-->
+<a href="https://wa.me/201234567890?text=عاوز%20احجز%20موعد%20في%207OKA" 
+   class="whatsapp-float" target="_blank">
+  <i class="fab fa-whatsapp"></i>
+</a>
+
+
+
+    <footer class="site-footer">
+  <div class="footer-container">
+
+    <div class="footer-brand">
+      <h3>7OKA <span>SALON</span></h3>
+      <p>أناقة • احتراف • ستايل رجالي</p>
+    </div>
+
+    <div class="footer-social">
+      <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+      <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+      <a href="#" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+      <a href="#" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+      <a href="tel:+201234567890" aria-label="Phone"><i class="fas fa-phone"></i></a>
+    </div>
+
+    <div class="footer-copy">
+      <p>© 2024 – 7OKA  جميع الحقوق محفوظة لدي</p>
+      <p class="credit">تم إنشاء هذا الموقع بواسطة <span>❤️ KGM Team ❤️</span></p>
+    </div>
+
+  </div>
+</footer>
+
 
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
     <script>
@@ -297,6 +417,33 @@
 
 });
 
+// icons//
+document.querySelectorAll('.quick-item').forEach(link => {
+  link.addEventListener('click', e => {
+    if(link.getAttribute('href').startsWith('#')){
+      e.preventDefault();
+      document.querySelector(link.getAttribute('href'))
+        ?.scrollIntoView({ behavior: 'smooth' });
+    }
+  });
+});
+
+// icon inimations //
+const quickItems = document.querySelectorAll('.quick-item');
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('show');
+      observer.unobserve(entry.target);
+    }
+  });
+}, {
+  threshold: 0.3
+});
+
+quickItems.forEach(item => observer.observe(item));
+
 document.querySelectorAll('.barber-card').forEach(card => {
     card.addEventListener('click', () => {
         const id = card.getAttribute('data-id');
@@ -320,6 +467,37 @@ menuToggle.addEventListener('click', () => {
     navList.classList.toggle('active');
 });
 
+/*scroll buttons*/
+const scrollUp = document.getElementById("scrollUp");
+  const scrollDown = document.getElementById("scrollDown");
+
+  window.addEventListener("scroll", () => {
+    if (window.scrollY > 300) {
+      scrollUp.classList.add("show");
+    } else {
+      scrollUp.classList.remove("show");
+    }
+
+    if (window.innerHeight + window.scrollY < document.body.scrollHeight - 300) {
+      scrollDown.classList.add("show");
+    } else {
+      scrollDown.classList.remove("show");
+    }
+  });
+
+  scrollUp.addEventListener("click", () => {
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth"
+    });
+  });
+
+  scrollDown.addEventListener("click", () => {
+    window.scrollTo({
+      top: document.body.scrollHeight,
+      behavior: "smooth"
+    });
+  });
 
     </script>
 </body>
