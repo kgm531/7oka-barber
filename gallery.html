@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <title>Gallery</title>
+    <style>
+        :root {
+    --gold: #d4af37;
+    --dark: #1a1a1a;
+    --light: #f4f4f4;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Cairo', sans-serif;
+}
+
+body {
+    background-color: var(--dark);
+    color: white;
+    overflow-x: hidden;
+}
+
+/* Header */
+/* Header */
+header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    background: rgba(26, 26, 26, 0.95);
+    backdrop-filter: blur(10px);
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+}
+
+header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: auto;
+    padding: 0 20px;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+    color: var(--gold);
+}
+
+/* Navbar */
+nav ul {
+    display: flex;
+    list-style: none;
+    align-items: center;
+    gap: 5px;
+}
+
+/* Links */
+nav ul li a {
+    color: white;
+    text-decoration: none;
+    padding: 8px 16px;
+    border-radius: 12px;
+    font-family: 'Cairo', sans-serif;
+    font-weight: 600;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+
+nav ul li a:hover {
+    background-color: var(--gold);
+    color: var(--dark);
+    transform: scale(1.05);
+    box-shadow: 0 4px 12px rgba(212, 175, 55, 0.5);
+}
+
+/* Booking Button */
+.btn-booking,
+.btn-booking-mobile {
+    background: var(--gold);
+    color: var(--dark);
+    padding: 8px 20px;
+    border-radius: 5px;
+    font-weight: bold;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.btn-booking:hover,
+.btn-booking-mobile:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 12px rgba(212,175,55,0.5);
+}
+
+/* Menu toggle icon for mobile */
+.menu-toggle {
+    display: none;
+    font-size: 1.5rem;
+    color: white;
+    cursor: pointer;
+}
+
+/* Responsive - Mobile */
+@media (max-width: 768px) {
+    nav ul {
+        position: absolute;
+        top: 60px;
+        right: 20px;
+        background-color: var(--dark);
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 10px;
+        border-radius: 12px;
+        border: 1px solid rgba(212,175,55,0.2);
+        gap: 5px;
+        display: none; /* نبدأ مخفي */
+        width: auto;   /* العرض على قد المحتوى */
+        max-width: 200px; /* الحد الأقصى */
+    }
+
+    nav ul.active {
+        display: flex;
+    }
+
+    nav ul li a {
+        font-size: 1rem;
+        padding: 8px 12px;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .btn-booking {
+        font-size: .8rem;
+    }
+
+    .btn-booking-mobile {
+        display: block;
+    }
+}
+
+@media (max-width: 330px) {
+    header .container {
+        padding: 0 10px;
+    }
+
+    nav ul li a {
+        font-size: 0.9rem;
+        padding: 6px 10px;
+    }
+
+    .logo {
+        font-size: 20px;
+    }
+
+    .menu-toggle {
+        font-size: 1.1rem;
+    }
+    .btn-booking {
+        font-size: .8rem;
+        margin-right: 5px;
+    }
+}
+
+/* Super small screens < 300px */
+@media (max-width: 300px) {
+    header .container {
+        padding: 0 10px;
+    }
+
+    nav ul li a {
+        font-size: 0.9rem;
+        padding: 6px 10px;
+    }
+
+    .logo {
+        font-size: 20px;
+    }
+
+    .menu-toggle {
+        font-size: 1.3rem;
+    }
+    .btn-booking {
+        font-size: .6rem;
+        margin-right: 15px;
+    }
+}
+
+/* ===== Clients Section ===== */
+.clients {
+    padding: 80px 8%;
+    background: #111;
+}
+
+.clients-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+}
+
+.client-card {
+    position: relative;
+    height: 450px;
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid #333;
+    cursor: pointer;
+    transition: 0.5s ease;
+}
+
+.client-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: 0.7s ease;
+}
+
+/* Overlay */
+.client-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.85), rgba(0,0,0,0.2));
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding-bottom: 25px;
+    opacity: 0;
+    transition: 0.5s ease;
+}
+
+.client-overlay span {
+    background: var(--gold);
+    color: var(--dark);
+    padding: 10px 25px;
+    border-radius: 30px;
+    font-weight: bold;
+    transform: translateY(20px);
+    transition: 0.4s ease;
+}
+
+/* Hover Effects */
+.client-card:hover {
+    transform: translateY(-15px) scale(1.03);
+    box-shadow: 0 15px 40px rgba(212, 175, 55, 0.25);
+    border-color: var(--gold);
+}
+
+.client-card:hover img {
+    transform: scale(1.15);
+}
+
+.client-card:hover .client-overlay {
+    opacity: 1;
+}
+
+.client-card:hover .client-overlay span {
+    transform: translateY(0);
+}
+
+/* ===== Lightbox ===== */
+.image-lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.9);
+    backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: 0.4s ease;
+    z-index: 9999;
+}
+
+.image-lightbox.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.image-lightbox img {
+    max-width: 90%;
+    max-height: 85%;
+    border-radius: 20px;
+    border: 3px solid var(--gold);
+    box-shadow: 0 0 50px rgba(212, 175, 55, 0.35);
+    transform: scale(0.8);
+    transition: 0.4s ease;
+}
+
+.image-lightbox.active img {
+    transform: scale(1);
+}
+
+/* Close Button */
+.close-lightbox {
+    position: absolute;
+    top: 25px;
+    right: 40px;
+    font-size: 3rem;
+    color: var(--gold);
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.close-lightbox:hover {
+    transform: rotate(90deg) scale(1.1);
+}
+
+/* ===== Footer ===== */
+.site-footer {
+  background: linear-gradient(180deg, #111, #000);
+  border-top: 1px solid rgba(212,175,55,0.3);
+  padding: 60px 20px 30px;
+  color: #ccc;
+}
+
+.footer-container {
+  max-width: 1100px;
+  margin: auto;
+  text-align: center;
+}
+
+/* Brand */
+.footer-brand h3 {
+  font-size: 2rem;
+  color: var(--gold);
+  letter-spacing: 2px;
+}
+
+.footer-brand span {
+  color: #fff;
+}
+
+.footer-brand p {
+  margin-top: 8px;
+  font-size: 0.95rem;
+  color: #aaa;
+}
+
+/* Social Icons */
+.footer-social {
+  margin: 30px 0;
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.footer-social a {
+  width: 50px;
+  height: 50px;
+  background: #1a1a1a;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--gold);
+  font-size: 1.3rem;
+  transition: all 0.4s ease;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+  text-decoration: none;
+}
+
+.footer-social a:hover {
+  background: var(--gold);
+  color: var(--dark);
+  transform: translateY(-6px) scale(1.1);
+  box-shadow: 0 12px 30px rgba(212,175,55,0.5);
+}
+
+/* Copy */
+.footer-copy p {
+  font-size: 0.85rem;
+  margin: 6px 0;
+  color: #888;
+}
+
+.footer-copy .credit span {
+  color: var(--gold);
+  font-weight: bold;
+}
+
+/* ===== Mobile ===== */
+@media (max-width: 480px) {
+  .footer-brand h3 {
+    font-size: 1.6rem;
+  }
+
+  .footer-social a {
+    width: 42px;
+    height: 42px;
+    font-size: 1.1rem;
+  }
+}
+
+    </style>
+</head>
+<body>
+    <header>
+    <div class="container">
+        <div class="logo">7OKA <span>SALON</span></div>
+        
+        <nav>
+            <div class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </div>
+            <ul id="navList">
+                <li><a href="index.html">الرئيسية</a></li>
+                <li><a href="index.html#services">الخدمات</a></li>
+                <li><a href="index.html#barbers">الحلاقين</a></li>
+                <li><a href="index.html#features">مميزاتنا</a></li>
+        </nav>
+        
+        <a href="booking.html" class="btn-booking">احجز الآن</a>
+    </div>
+</header>
+
+<!-- ===== Clients Section ===== -->
+<section id="clients" class="clients">
+    <h2 class="section-title" data-aos="fade-up">7oka عملاء </h2>
+
+    <div class="clients-grid">
+
+        <div class="client-card" data-aos="zoom-in" data-aos-delay="100">
+            <img src="img/fade.jpeg" alt="Client 1">
+            <div class="client-overlay">
+                <span>قصة Fade</span>
+            </div>
+        </div>
+
+        <div class="client-card" data-aos="zoom-in" data-aos-delay="200">
+            <img src="img/weeding3.jpeg" alt="Client 2">
+            <div class="client-overlay">
+                <span>حلاقة ذقن</span>
+            </div>
+        </div>
+
+        <div class="client-card" data-aos="zoom-in" data-aos-delay="300">
+            <img src="img/modern.jpeg" alt="Client 3">
+            <div class="client-overlay">
+                <span>ستايل مودرن</span>
+            </div>
+        </div>
+
+        <div class="client-card" data-aos="zoom-in" data-aos-delay="400">
+            <img src="img/zeyad.jpeg" alt="Client 4">
+            <div class="client-overlay">
+                <span>باكدج كامل</span>
+            </div>
+        </div>
+
+        <div class="client-card" data-aos="zoom-in" data-aos-delay="100">
+            <img src="img/weeding1.jpeg" alt="Client 1">
+            <div class="client-overlay">
+                <span>باكدج عريس </span>
+            </div>
+        </div>
+
+        <div class="client-card" data-aos="zoom-in" data-aos-delay="200">
+            <img src="img/weeding2.jpeg" alt="Client 2">
+            <div class="client-overlay">
+                <span> باكدج عريس</span>
+            </div>
+        </div>
+
+        <div class="client-card" data-aos="zoom-in" data-aos-delay="300">
+            <img src="img/hassan.jpeg" alt="Client 3">
+            <div class="client-overlay">
+                <span>ستايل مودرن</span>
+            </div>
+        </div>
+
+        <div class="client-card" data-aos="zoom-in" data-aos-delay="400">
+            <img src="img/weeding4.jpeg" alt="Client 4">
+            <div class="client-overlay">
+                <span>باكدج كامل</span>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<footer class="site-footer">
+  <div class="footer-container">
+
+    <div class="footer-brand">
+      <h3>7OKA <span>SALON</span></h3>
+      <p>أناقة • احتراف • ستايل رجالي</p>
+    </div>
+
+    <div class="footer-social">
+      <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+      <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+      <a href="#" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+      <a href="#" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+      <a href="tel:+201234567890" aria-label="Phone"><i class="fas fa-phone"></i></a>
+    </div>
+
+    <div class="footer-copy">
+      <p>© 2024 – 7OKA  جميع الحقوق محفوظة لدي</p>
+      <p class="credit">تم إنشاء هذا الموقع بواسطة <span>❤️ KGM Team ❤️</span></p>
+    </div>
+
+  </div>
+</footer>
+</body>
+</html>

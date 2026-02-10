@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <title>Document</title>
+    <style>
+        :root {
+    --gold: #d4af37;
+    --dark: #1a1a1a;
+    --light: #f4f4f4;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Cairo', sans-serif;
+}
+
+body {
+    background-color: var(--dark);
+    color: white;
+    overflow-x: hidden;
+}
+
+/* Header */
+/* Header */
+header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    background: rgba(26, 26, 26, 0.95);
+    backdrop-filter: blur(10px);
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+}
+
+header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: auto;
+    padding: 0 20px;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+    color: var(--gold);
+}
+
+/* Navbar */
+nav ul {
+    display: flex;
+    list-style: none;
+    align-items: center;
+    gap: 5px;
+}
+
+/* Links */
+nav ul li a {
+    color: white;
+    text-decoration: none;
+    padding: 8px 16px;
+    border-radius: 12px;
+    font-family: 'Cairo', sans-serif;
+    font-weight: 600;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+
+nav ul li a:hover {
+    background-color: var(--gold);
+    color: var(--dark);
+    transform: scale(1.05);
+    box-shadow: 0 4px 12px rgba(212, 175, 55, 0.5);
+}
+
+/* Booking Button */
+.btn-booking,
+.btn-booking-mobile {
+    background: var(--gold);
+    color: var(--dark);
+    padding: 8px 20px;
+    border-radius: 5px;
+    font-weight: bold;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.btn-booking:hover,
+.btn-booking-mobile:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 12px rgba(212,175,55,0.5);
+}
+
+/* Menu toggle icon for mobile */
+.menu-toggle {
+    display: none;
+    font-size: 1.5rem;
+    color: white;
+    cursor: pointer;
+}
+
+/* Responsive - Mobile */
+@media (max-width: 768px) {
+    nav ul {
+        position: absolute;
+        top: 60px;
+        right: 20px;
+        background-color: var(--dark);
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 10px;
+        border-radius: 12px;
+        border: 1px solid rgba(212,175,55,0.2);
+        gap: 5px;
+        display: none; /* نبدأ مخفي */
+        width: auto;   /* العرض على قد المحتوى */
+        max-width: 200px; /* الحد الأقصى */
+    }
+
+    nav ul.active {
+        display: flex;
+    }
+
+    nav ul li a {
+        font-size: 1rem;
+        padding: 8px 12px;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .btn-booking {
+        font-size: .8rem;
+    }
+
+    .btn-booking-mobile {
+        display: block;
+    }
+}
+
+@media (max-width: 330px) {
+    header .container {
+        padding: 0 10px;
+    }
+
+    nav ul li a {
+        font-size: 0.9rem;
+        padding: 6px 10px;
+    }
+
+    .logo {
+        font-size: 20px;
+    }
+
+    .menu-toggle {
+        font-size: 1.1rem;
+    }
+    .btn-booking {
+        font-size: .8rem;
+        margin-right: 5px;
+    }
+}
+
+/* Super small screens < 300px */
+@media (max-width: 300px) {
+    header .container {
+        padding: 0 10px;
+    }
+
+    nav ul li a {
+        font-size: 0.9rem;
+        padding: 6px 10px;
+    }
+
+    .logo {
+        font-size: 20px;
+    }
+
+    .menu-toggle {
+        font-size: 1.3rem;
+    }
+    .btn-booking {
+        font-size: .6rem;
+        margin-right: 15px;
+    }
+}
+    </style>
+</head>
+<body>
+
+ <header>
+    <div class="container">
+        <div class="logo">7OKA <span>SALON</span></div>
+        
+        <nav>
+            <div class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </div>
+            <ul id="navList">
+                <li><a href="index.html">الرئيسية</a></li>
+                <li><a href="index.html#services">الخدمات</a></li>
+                <li><a href="index.html#barbers">الحلاقين</a></li>
+                <li><a href="index.html#features">مميزاتنا</a></li>
+            </ul>
+        </nav>
+        
+        <a href="booking.html" class="btn-booking">احجز الآن</a>
+    </div>
+</header>
+
+    <footer class="site-footer">
+  <div class="footer-container">
+
+    <div class="footer-brand">
+      <h3>7OKA <span>SALON</span></h3>
+      <p>أناقة • احتراف • ستايل رجالي</p>
+    </div>
+
+    <div class="footer-social">
+      <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+      <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+      <a href="#" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+      <a href="#" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+      <a href="tel:+201234567890" aria-label="Phone"><i class="fas fa-phone"></i></a>
+    </div>
+
+    <div class="footer-copy">
+      <p>© 2024 – 7OKA  جميع الحقوق محفوظة لدي</p>
+      <p class="credit">تم إنشاء هذا الموقع بواسطة <span>❤️ KGM Team ❤️</span></p>
+    </div>
+
+  </div>
+</footer>
+</body>
+</html>
